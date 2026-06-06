@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мемори — Найди пару</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<!-- HTML КОНТЕЙНЕР -->
+<div id="memory-widget" class="game-container" tabindex="-1">
+  <div class="game-header">
+    <h1 class="game-title">Мемори</h1>
+    <p class="game-subtitle">Найди все пары</p>
+  </div>
+  <div class="game-content">
+    <div class="stats-container">
+      <div class="stat-card">
+        <span class="stat-label">Ходы:</span>
+        <span id="moves-count" class="stat-value moves">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Время:</span>
+        <span id="timer-display" class="stat-value timer">00:00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Пары:</span>
+        <span id="pairs-count" class="stat-value pairs">0/0</span>
+      </div>
+    </div>
+
+    <div class="difficulty-selector">
+      <button class="diff-btn active" data-size="4x3">Легко (12)</button>
+      <button class="diff-btn" data-size="4x4">Средне (16)</button>
+      <button class="diff-btn" data-size="6x4">Сложно (24)</button>
+      <button class="diff-btn" data-size="6x5">Эксперт (30)</button>
+    </div>
+
+    <div id="game-board" class="game-board size-4x3">
+      <!-- Карточки генерируются JS -->
+    </div>
+
+    <div class="controls">
+      <button id="new-game-btn" class="btn btn-primary">Новая игра</button>
+      <button id="hint-btn" class="btn btn-secondary">Подсказка</button>
+      <button id="shuffle-btn" class="btn btn-secondary">Перемешать</button>
+    </div>
+
+    <!-- Окно победы -->
+    <div id="win-message" class="win-message hidden">
+      <h2>🎉 Победа!</h2>
+      <p>Все пары найдены!</p>
+      <div class="win-stats">
+        <div class="win-stat-row">
+          <span class="win-stat-label">Время:</span>
+          <span id="win-time" class="win-stat-value">00:00</span>
+        </div>
+        <div class="win-stat-row">
+          <span class="win-stat-label">Ходы:</span>
+          <span id="win-moves" class="win-stat-value">0</span>
+        </div>
+        <div class="win-stat-row">
+          <span class="win-stat-label">Рейтинг:</span>
+          <span id="win-rating" class="win-stat-value">⭐⭐⭐</span>
+        </div>
+      </div>
+      <button id="play-again-btn" class="btn btn-primary">Играть снова</button>
+    </div>
+
+    <!-- Стартовый экран -->
+    <div id="start-screen" class="start-screen hidden">
+      <div class="rules-container">
+        <h3 class="rules-title">Правила игры</h3>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <span class="rule-icon">🃏</span>
+            <span class="rule-text">Переворачивайте по две карточки за раз и ищите одинаковые пары</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🧠</span>
+            <span class="rule-text">Запоминайте расположение карт, чтобы находить пары быстрее</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">⏱️</span>
+            <span class="rule-text">Цель — найти все пары за минимум ходов и время</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💡</span>
+            <span class="rule-text">Используйте подсказку, если застряли (но это стоит ход!)</span>
+          </div>
+        </div>
+      </div>
+      <button id="start-game-btn" class="start-button">Начать игру</button>
+    </div>
+  </div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

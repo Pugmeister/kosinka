@@ -1,0 +1,453 @@
+/* === БАЗОВЫЕ СТИЛИ (из solitare.html) === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.game-container {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  overflow: hidden;
+  position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* === ШАПКА === */
+.game-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+
+.game-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.game-subtitle {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* === КОНТЕНТ === */
+.game-content {
+  padding: 1.5rem;
+}
+
+/* === СТАТИСТИКА === */
+.stats-container {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  flex: 1;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.stat-value.moves { color: #667eea; }
+.stat-value.timer { color: #764ba2; }
+.stat-value.pairs { color: #10b981; }
+
+/* === ИГРОВОЕ ПОЛЕ === */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  perspective: 1000px;
+}
+
+/* === КАРТОЧКА (как в solitare.html) === */
+.memory-card {
+  aspect-ratio: 3/4;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.memory-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+  transform: rotateY(180deg);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.memory-card.matched .card-front {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.card-back {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.card-back::after {
+  content: '?';
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+.card-front {
+  background: #fff;
+  transform: rotateY(180deg);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.card-front.red {
+  color: #dc2626;
+}
+
+.card-front.black {
+  color: #1f2937;
+}
+
+/* === КНОПКИ (как в solitare.html) === */
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+/* === ВЫБОР СЛОЖНОСТИ === */
+.difficulty-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.diff-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 0.5rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.diff-btn.active {
+  border-color: #667eea;
+  color: #667eea;
+  background: #eef2ff;
+}
+
+.diff-btn:hover {
+  border-color: #667eea;
+}
+
+/* === СООБЩЕНИЕ О ПОБЕДЕ === */
+.win-message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+}
+
+.win-message.hidden {
+  display: none;
+}
+
+.win-message h2 {
+  font-size: 2rem;
+  color: #10b981;
+  margin-bottom: 0.5rem;
+}
+
+.win-message p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.win-stats {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.win-stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.25rem 0;
+}
+
+.win-stat-label {
+  color: #6b7280;
+}
+
+.win-stat-value {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* === СТАРТОВЫЙ ЭКРАН === */
+.start-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+}
+
+.start-screen.hidden {
+  display: none;
+}
+
+.rules-container {
+  margin-bottom: 1.5rem;
+}
+
+.rules-title {
+  font-size: 1.2rem;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.rules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border-radius: 0.5rem;
+}
+
+.rule-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.rule-text {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.start-button {
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* === АНИМАЦИИ === */
+@keyframes matchPulse {
+  0% { transform: rotateY(180deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.1); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+.memory-card.match-anim {
+  animation: matchPulse 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotateY(180deg) translateX(0); }
+  25% { transform: rotateY(180deg) translateX(-5px); }
+  75% { transform: rotateY(180deg) translateX(5px); }
+}
+
+.memory-card.wrong {
+  animation: shake 0.3s ease;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 480px) {
+  .game-board {
+    gap: 0.35rem;
+  }
+
+  .card-front {
+    font-size: 1.5rem;
+  }
+
+  .card-back::after {
+    font-size: 1.5rem;
+  }
+
+  .game-title {
+    font-size: 1.4rem;
+  }
+
+  .stats-container {
+    gap: 0.5rem;
+  }
+
+  .stat-card {
+    padding: 0.5rem;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-board {
+    gap: 0.25rem;
+  }
+
+  .card-front {
+    font-size: 1.2rem;
+  }
+}
+
+/* === СЕТКА ДЛЯ РАЗНЫХ РАЗМЕРОВ === */
+.game-board.size-4x3 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.game-board.size-4x4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.game-board.size-6x4 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.game-board.size-6x5 {
+  grid-template-columns: repeat(6, 1fr);
+}
